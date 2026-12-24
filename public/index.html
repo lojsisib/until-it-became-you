@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#160d0b"><title>Make her love portrait</title><style>
+:root{color-scheme:dark;--bg:#160d0b;--panel:#241815;--line:#5a4439;--gold:#f2c17d;--cream:#fff0d7}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#382019 0,var(--bg) 48rem);color:#fff7ed;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(100% - 28px,760px);margin:auto;padding:26px 0 48px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
+.brand{font-weight:850;font-size:20px;letter-spacing:-.5px}.brand span{color:var(--gold)}
+.kicker{color:#c5a991;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+h1{font:400 clamp(38px,8vw,64px)/.98 Georgia,serif;letter-spacing:-1.6px;margin:8px 0 16px}
+.intro{color:#cbbab0;line-height:1.7;font-size:16px;max-width:620px;margin:0 0 25px}
+.stage{position:relative;width:100%;aspect-ratio:4/5;max-height:82vh;background:#090706;border:1px solid #614a3d;border-radius:20px;overflow:hidden;box-shadow:0 25px 90px #0009;touch-action:pan-y;isolation:isolate}
+canvas{display:block;width:100%;height:100%;object-fit:contain;transform:scale(1);transform-origin:50% 50%;transition:transform .9s cubic-bezier(.16,1,.3,1);will-change:transform}
+.stage.zoomed canvas{transform:scale(1.8)}
+.stage-hint{position:absolute;bottom:12px;right:12px;padding:8px 12px;border:1px solid #806657;border-radius:30px;background:#160d0bdd;color:#fff0df;font-size:12px;backdrop-filter:blur(8px);pointer-events:none}
+.placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#c4afa1;padding:30px;pointer-events:none}
+.placeholder strong{display:block;color:#fff0dc;font:400 27px Georgia,serif;margin:10px}
+.panel{margin-top:18px;padding:20px;background:linear-gradient(145deg,#2b1d18,#1d1210);border:1px solid #584136;border-radius:20px}
+.field-label{display:block;font-weight:750;font-size:14px;margin:0 0 9px}
+.upload{display:flex;align-items:center;gap:15px;padding:17px;border:1px dashed #94745e;border-radius:14px;background:#30221e;cursor:pointer}
+.upload .plus{font-size:34px;color:var(--gold);line-height:1}.upload b{color:var(--gold)}
+.upload small,.muted{display:block;color:#b7a69a;font-size:12px;margin-top:4px}
+input[type=file]{display:none}input[type=text]{width:100%;padding:15px;border-radius:13px;border:1px solid #70584b;background:#30221e;color:#fff5e9;font:inherit;outline:none}
+input[type=text]:focus{border-color:var(--gold)}
+.toggle{display:flex;gap:5px;padding:5px;border-radius:40px;background:#30221e;margin-top:15px}
+.toggle button{flex:1;border:0;border-radius:30px;padding:13px;background:transparent;color:#e0d1c7;font-weight:700;font-size:14px}
+.toggle button.active{background:#fff8ef;color:#241815}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+button.primary,button.secondary{border:0;border-radius:13px;padding:15px 12px;font-size:14px;font-weight:850;cursor:pointer}
+button.primary{background:var(--gold);color:#24150e}
+button.secondary{background:#3a2923;color:#fff0df;border:1px solid #6a5145}
+button:disabled{opacity:.48;cursor:not-allowed}
+.status{min-height:20px;color:#f0c98f;font-size:13px;margin-top:13px;line-height:1.5}
+.share{display:none;margin-top:16px;padding:14px;background:#172b25;border:1px solid #45695a;border-radius:14px}
+.share a{color:#b9f1d4;overflow-wrap:anywhere}.share button{margin-top:10px}
+.foot{text-align:center;color:#d6bda8;font:italic 19px Georgia,serif;margin:23px 0 0}
+@media(max-width:480px){main{padding-top:20px}.panel{padding:14px}.actions{grid-template-columns:1fr}.stage{border-radius:15px}}
+</style></head>
+<body><main>
+<header><div class="brand">a little <span>forever</span> ♡</div><div class="kicker">private creator</div></header>
+<h1>Until it became you.</h1>
+<p class="intro">Turn her photo into a living portrait written in love. Create it once, then send her a private link that opens straight into the animation.</p>
+<div class="stage" id="stage"><canvas id="art" width="1200" height="1500"></canvas><div class="placeholder" id="placeholder"><div><div style="font-size:42px">♡</div><strong>Your love, in every language.</strong>Choose her photo below to begin.</div></div><div class="stage-hint" id="hint">Tap portrait to zoom</div></div>
+<section class="panel">
+<label class="upload" for="photo"><span class="plus">＋</span><span><b>Choose her photo</b><small>JPG or PNG · processed on this page</small></span><input id="photo" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<div style="margin-top:17px"><label class="field-label" for="ending">Words at the end</label><input id="ending" type="text" maxlength="64" value="until it became you"></div>
+<div class="toggle"><button id="ivory" class="active" type="button">Warm ivory</button><button id="colour" type="button">Full colour</button></div>
+<div class="actions"><button class="primary" id="publish" disabled>Create her page ♡</button><button class="secondary" id="preview" disabled>Replay animation ↻</button></div>
+<div class="status" id="status">Choose a photo to start.</div>
+<div class="share" id="share"><b>Your love page is ready ♡</b><p><a id="sharelink" href="#"></a></p><button class="secondary" id="copy" type="button">Copy her link</button><div class="muted">Anyone with this link can view the photo. Keep it private if you only want her to see it.</div></div>
+<p class="muted">Her photo is saved to your Netlify site's private blob storage and served to anyone who has the unique page link. Do not upload a photo unless you have permission to share it.</p>
+</section><p class="foot">I would find you in every language, in every lifetime.</p>
+</main>
+<script>
+const words=["I love you","Te amo","Je t’aime","Ich liebe dich","Ti amo","Eu te amo","愛してる","사랑해","Я тебя люблю","मैं तुमसे प्यार करता हूँ","मैं तुमसे प्यार करती हूँ","أحبك","אני אוהב אותך","Ik hou van jou","Jeg elsker dig","Jag älskar dig","Rakastan sinua","Seni seviyorum","我爱你","我愛你","Mahal kita","Aku cinta kamu","Tôi yêu bạn","ฉันรักคุณ","Anh yêu em","Te quiero","Volim te","Kocham cię","Miluji tě","Szeretlek","Te iubesc","მიყვარხარ","Ninakupenda","Ngiyakuthanda","Ek is lief vir jou","Waan ku jeclahay","Main tumse pyaar karta hoon","Main tumse pyaar karti hoon","હું તને પ્રેમ કરું છું","আমি তোমাকে ভালোবাসি","நான் உன்னை காதலிக்கிறேன்","میں تم سے محبت کرتا ہوں","愛してるよ","사랑합니다","Te dua","Mo nifẹ rẹ","A hụrụ m gị n’anya","Ndagukunda","Saya cinta padamu","T'estimo","Amo-te","Milujem ťa","Обичам те","Ես սիրում եմ քեզ","אני אוהבת אותך","Volim te puno","I love you"];
+const canvas=document.getElementById('art'),ctx=canvas.getContext('2d',{alpha:false});
+const photoInput=document.getElementById('photo'),stage=document.getElementById('stage');
+const statusEl=document.getElementById('status'),placeholder=document.getElementById('placeholder');
+let photo=null,mode='ivory',running=false,raf=0,start=0,shift=0,zoom=false,drag=false,startX=0,lastX=0,dragged=false,base=null;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function setMode(m){mode=m;ivory.classList.toggle('active',m==='ivory');colour.classList.toggle('active',m==='colour');if(photo)compose();}
+ivory.onclick=()=>setMode('ivory');colour.onclick=()=>setMode('colour');
+photoInput.onchange=async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ if(!file.type.startsWith('image/')){statusEl.textContent='Choose an image file.';return;}
+ const img=new Image(),url=URL.createObjectURL(file);
+ img.onload=()=>{photo=img;placeholder.style.display='none';publish.disabled=false;preview.disabled=false;statusEl.textContent='Photo ready. Create her page when you are happy with the preview.';compose();URL.revokeObjectURL(url);};
+ img.onerror=()=>statusEl.textContent='Could not open that photo. Try another one.';
+ img.src=url;
+};
+function compose(){
+ if(!photo)return;
+ if(raf)cancelAnimationFrame(raf);
+ const W=canvas.width,H=canvas.height,off=document.createElement('canvas');off.width=W;off.height=H;
+ const c=off.getContext('2d',{willReadFrequently:true});c.fillStyle='#100b09';c.fillRect(0,0,W,H);
+ const scale=Math.max(W/photo.width,H/photo.height),sw=W/scale,sh=H/scale;
+ const sample=document.createElement('canvas');sample.width=240;sample.height=300;
+ const sc=sample.getContext('2d',{willReadFrequently:true});sc.drawImage(photo,(photo.width-sw)/2,(photo.height-sh)/2,sw,sh,0,0,240,300);
+ const px=sc.getImageData(0,0,240,300).data;let n=0;
+ c.textBaseline='middle';
+ // Smaller, tightly packed lines: each word's brightness follows the source face.
+ for(let y=1;y<300;y+=1.2){
+  for(let x=0;x<240;x+=1.35){
+   const ix=Math.min(239,Math.floor(x)),iy=Math.min(299,Math.floor(y)),p=(iy*240+ix)*4;
+   const lum=(.2126*px[p]+.7152*px[p+1]+.0722*px[p+2])/255;
+   if(lum<.10 && ((ix*13+iy*19)%9!==0))continue;
+   const word=words[n++%words.length];
+   c.fillStyle=mode==='ivory'?(lum>.72?'#fff1d9':lum>.4?'#d7c1a2':'#806957'):`hsl(${(n*7)%360},48%,${48+Math.round(lum*34)}%)`;
+   c.globalAlpha=Math.min(.98,.2+lum*.83);c.font=`${lum>.7?'600':'400'} 7.3px Georgia,serif`;
+   c.fillText(word,x*5,y*5);
+  }
+ }
+ c.globalAlpha=1;base=off;start=performance.now();running=true;draw(performance.now());
+}
+function draw(t){
+ if(!running||!base)return;
+ ctx.drawImage(base,0,0);
+ const sec=(t-start)/1000,W=canvas.width,H=canvas.height;
+ // Soft, readable moving streams pass over the photo. Dragging cycles the language sequence.
+ ctx.save();ctx.font='600 13px Georgia,serif';ctx.textBaseline='middle';
+ for(let row=0;row<10;row++){
+  const phrase=words[(row*5+Math.floor(shift/20))%words.length],y=H*(.08+row*.091);
+  const speed=(row%2?1:-1)*(15+row*2),x=((sec*speed*3+row*137+shift*2)%(W+900))-450;
+  ctx.globalAlpha=.22;ctx.fillStyle=mode==='ivory'?'#fff0d7':'#f6c7dc';
+  const line=(phrase+'   ').repeat(12);ctx.fillText(line,x,y);
+ }
+ ctx.restore();
+ const ending=document.getElementById('ending').value.trim();
+ if(ending){ctx.textAlign='center';ctx.font='italic 29px Georgia,serif';ctx.fillStyle=mode==='ivory'?'#ffe6c5':'#f5d3c4';ctx.globalAlpha=.96;ctx.fillText(ending,W/2,H-38);ctx.globalAlpha=1;ctx.textAlign='left';}
+ if(!reduced)raf=requestAnimationFrame(draw);
+}
+preview.onclick=()=>{if(photo)compose();};
+stage.addEventListener('pointerdown',e=>{if(!base)return;drag=true;dragged=false;startX=lastX=e.clientX;stage.setPointerCapture(e.pointerId);});
+stage.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lastX;lastX=e.clientX;if(Math.abs(e.clientX-startX)>6)dragged=true;if(dragged){shift+=dx;const rect=stage.getBoundingClientRect();if(zoom)canvas.style.transformOrigin=`${Math.max(0,Math.min(100,(e.clientX-rect.left)/rect.width*100))}% 50%`;}});
+stage.addEventListener('pointerup',()=>{if(!drag)return;drag=false;if(!dragged){zoom=!zoom;stage.classList.toggle('zoomed',zoom);hint.textContent=zoom?'Tap again to zoom out · drag to explore':'Tap portrait to zoom';}});
+stage.addEventListener('pointercancel',()=>drag=false);
+publish.onclick=async()=>{
+ if(!photo)return;
+ publish.disabled=true;statusEl.textContent='Saving her photo and creating her private page…';
+ try{
+  const scaled=document.createElement('canvas');let w=photo.width,h=photo.height,max=1500;
+  if(Math.max(w,h)>max){const k=max/Math.max(w,h);w=Math.round(w*k);h=Math.round(h*k);}
+  scaled.width=w;scaled.height=h;scaled.getContext('2d').drawImage(photo,0,0,w,h);
+  const blob=await new Promise(resolve=>scaled.toBlob(resolve,'image/jpeg',.86));
+  const form=new FormData();form.append('photo',blob,'portrait.jpg');
+  const response=await fetch('/api/create-portrait',{method:'POST',body:form});
+  const result=await response.json();if(!response.ok)throw new Error(result.error||'Could not create page');
+  const link=new URL(result.url,location.origin).href;
+  document.getElementById('sharelink').href=link;document.getElementById('sharelink').textContent=link;
+  document.getElementById('share').style.display='block';statusEl.textContent='Her page is live. Copy the link and send it to her ♡';
+ }catch(err){statusEl.textContent=err.message+' — make sure this project is deployed with its Netlify Functions.';}
+ finally{publish.disabled=false;}
+};
+document.getElementById('copy').onclick=async()=>{const text=document.getElementById('sharelink').href;try{await navigator.clipboard.writeText(text);copy.textContent='Copied ♡';}catch{statusEl.textContent='Long-press the link above to copy it.';}};
+document.getElementById('ending').addEventListener('input',()=>{if(base){if(raf)cancelAnimationFrame(raf);draw(performance.now());}});
+</script></body></html>

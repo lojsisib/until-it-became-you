@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#100907"><title>A little forever ♡</title><style>
+
+:root{color-scheme:dark;--bg:#160d0b;--panel:#241815;--line:#5a4439;--gold:#f2c17d;--cream:#fff0d7}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#382019 0,var(--bg) 48rem);color:#fff7ed;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+main{width:min(100% - 28px,760px);margin:auto;padding:26px 0 48px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
+.brand{font-weight:850;font-size:20px;letter-spacing:-.5px}.brand span{color:var(--gold)}
+.kicker{color:#c5a991;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+h1{font:400 clamp(38px,8vw,64px)/.98 Georgia,serif;letter-spacing:-1.6px;margin:8px 0 16px}
+.intro{color:#cbbab0;line-height:1.7;font-size:16px;max-width:620px;margin:0 0 25px}
+.stage{position:relative;width:100%;aspect-ratio:4/5;max-height:82vh;background:#090706;border:1px solid #614a3d;border-radius:20px;overflow:hidden;box-shadow:0 25px 90px #0009;touch-action:pan-y;isolation:isolate}
+canvas{display:block;width:100%;height:100%;object-fit:contain;transform:scale(1);transform-origin:50% 50%;transition:transform .9s cubic-bezier(.16,1,.3,1);will-change:transform}
+.stage.zoomed canvas{transform:scale(1.8)}
+.stage-hint{position:absolute;bottom:12px;right:12px;padding:8px 12px;border:1px solid #806657;border-radius:30px;background:#160d0bdd;color:#fff0df;font-size:12px;backdrop-filter:blur(8px);pointer-events:none}
+.placeholder{position:absolute;inset:0;display:grid;place-items:center;text-align:center;color:#c4afa1;padding:30px;pointer-events:none}
+.placeholder strong{display:block;color:#fff0dc;font:400 27px Georgia,serif;margin:10px}
+.panel{margin-top:18px;padding:20px;background:linear-gradient(145deg,#2b1d18,#1d1210);border:1px solid #584136;border-radius:20px}
+.field-label{display:block;font-weight:750;font-size:14px;margin:0 0 9px}
+.upload{display:flex;align-items:center;gap:15px;padding:17px;border:1px dashed #94745e;border-radius:14px;background:#30221e;cursor:pointer}
+.upload .plus{font-size:34px;color:var(--gold);line-height:1}.upload b{color:var(--gold)}
+.upload small,.muted{display:block;color:#b7a69a;font-size:12px;margin-top:4px}
+input[type=file]{display:none}input[type=text]{width:100%;padding:15px;border-radius:13px;border:1px solid #70584b;background:#30221e;color:#fff5e9;font:inherit;outline:none}
+input[type=text]:focus{border-color:var(--gold)}
+.toggle{display:flex;gap:5px;padding:5px;border-radius:40px;background:#30221e;margin-top:15px}
+.toggle button{flex:1;border:0;border-radius:30px;padding:13px;background:transparent;color:#e0d1c7;font-weight:700;font-size:14px}
+.toggle button.active{background:#fff8ef;color:#241815}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+button.primary,button.secondary{border:0;border-radius:13px;padding:15px 12px;font-size:14px;font-weight:850;cursor:pointer}
+button.primary{background:var(--gold);color:#24150e}
+button.secondary{background:#3a2923;color:#fff0df;border:1px solid #6a5145}
+button:disabled{opacity:.48;cursor:not-allowed}
+.status{min-height:20px;color:#f0c98f;font-size:13px;margin-top:13px;line-height:1.5}
+.share{display:none;margin-top:16px;padding:14px;background:#172b25;border:1px solid #45695a;border-radius:14px}
+.share a{color:#b9f1d4;overflow-wrap:anywhere}.share button{margin-top:10px}
+.foot{text-align:center;color:#d6bda8;font:italic 19px Georgia,serif;margin:23px 0 0}
+@media(max-width:480px){main{padding-top:20px}.panel{padding:14px}.actions{grid-template-columns:1fr}.stage{border-radius:15px}}
+
+body{background:#100907}main{width:min(100% - 24px,760px);padding-top:20px}
+header{justify-content:center;margin-bottom:20px}.brand{font:italic 21px Georgia,serif}
+.intro{text-align:center;margin:0 auto 20px}h1{text-align:center;font-size:clamp(32px,7vw,52px)}
+.stage{aspect-ratio:4/5;max-height:86vh}.foot{font-size:clamp(20px,5vw,26px);line-height:1.5}
+</style></head><body><main>
+<header><div class="brand">a little forever ♡</div></header>
+<h1>Until it became you.</h1>
+<p class="intro">In every language, in every lifetime.</p>
+<div class="stage" id="stage"><canvas id="art" width="1200" height="1500"></canvas><div class="placeholder" id="loading"><div><div style="font-size:42px">♡</div><strong>Gathering a thousand little I love yous…</strong></div></div><div class="stage-hint" id="hint">Tap to zoom · drag to explore</div></div>
+<p class="foot">I would find you in every language, in every lifetime.</p>
+<div class="status" id="status" style="text-align:center"></div>
+</main>
+<script>
+const words=["I love you","Te amo","Je t’aime","Ich liebe dich","Ti amo","Eu te amo","愛してる","사랑해","Я тебя люблю","मैं तुमसे प्यार करता हूँ","मैं तुमसे प्यार करती हूँ","أحبك","אני אוהב אותך","Ik hou van jou","Jeg elsker dig","Jag älskar dig","Rakastan sinua","Seni seviyorum","我爱你","我愛你","Mahal kita","Aku cinta kamu","Tôi yêu bạn","ฉันรักคุณ","Anh yêu em","Te quiero","Volim te","Kocham cię","Miluji tě","Szeretlek","Te iubesc","მიყვარხარ","Ninakupenda","Ngiyakuthanda","Ek is lief vir jou","Waan ku jeclahay","Main tumse pyaar karta hoon","Main tumse pyaar karti hoon","હું તને પ્રેમ કરું છું","আমি তোমাকে ভালোবাসি","நான் உன்னை காதலிக்கிறேன்","میں تم سے محبت کرتا ہوں","愛してるよ","사랑합니다","Te dua","Mo nifẹ rẹ","A hụrụ m gị n’anya","Ndagukunda","Saya cinta padamu","T'estimo","Amo-te","Milujem ťa","Обичам те","Ես սիրում եմ քեզ","אני אוהבת אותך","Volim te puno","I love you"];
+const canvas=document.getElementById('art'),ctx=canvas.getContext('2d',{alpha:false}),stage=document.getElementById('stage');
+const id=new URLSearchParams(location.search).get('id');let img=null,base=null,raf=0,start=0,shift=0,zoom=false,drag=false,startX=0,lastX=0,dragged=false;
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+async function init(){
+ if(!/^[a-f0-9]{32}$/.test(id||''))throw new Error('This love page link is incomplete.');
+ const response=await fetch('/api/portrait?id='+encodeURIComponent(id));
+ if(!response.ok)throw new Error('This portrait could not be found.');
+ const blob=await response.blob(),url=URL.createObjectURL(blob);img=new Image();
+ await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=url;});
+ compose();document.getElementById('loading').style.display='none';URL.revokeObjectURL(url);
+}
+function compose(){
+ const W=canvas.width,H=canvas.height,off=document.createElement('canvas');off.width=W;off.height=H;
+ const c=off.getContext('2d',{willReadFrequently:true});c.fillStyle='#100b09';c.fillRect(0,0,W,H);
+ const scale=Math.max(W/img.width,H/img.height),sw=W/scale,sh=H/scale;
+ const sample=document.createElement('canvas');sample.width=240;sample.height=300;
+ const sc=sample.getContext('2d',{willReadFrequently:true});sc.drawImage(img,(img.width-sw)/2,(img.height-sh)/2,sw,sh,0,0,240,300);
+ const px=sc.getImageData(0,0,240,300).data;let n=0;
+ c.textBaseline='middle';
+ for(let y=1;y<300;y+=1.2){for(let x=0;x<240;x+=1.35){
+  const ix=Math.min(239,Math.floor(x)),iy=Math.min(299,Math.floor(y)),p=(iy*240+ix)*4;
+  const lum=(.2126*px[p]+.7152*px[p+1]+.0722*px[p+2])/255;
+  if(lum<.10&&((ix*13+iy*19)%9!==0))continue;
+  c.fillStyle=lum>.72?'#fff1d9':lum>.4?'#d7c1a2':'#806957';
+  c.globalAlpha=Math.min(.98,.2+lum*.83);c.font=`${lum>.7?'600':'400'} 7.3px Georgia,serif`;c.fillText(words[n++%words.length],x*5,y*5);
+ }}
+ c.globalAlpha=1;base=off;start=performance.now();draw(performance.now());
+}
+function draw(t){
+ if(!base)return;ctx.drawImage(base,0,0);const sec=(t-start)/1000,W=canvas.width,H=canvas.height;
+ ctx.save();ctx.font='600 13px Georgia,serif';ctx.textBaseline='middle';
+ for(let row=0;row<10;row++){const phrase=words[(row*5+Math.floor(shift/20))%words.length],y=H*(.08+row*.091),speed=(row%2?1:-1)*(15+row*2),x=((sec*speed*3+row*137+shift*2)%(W+900))-450;ctx.globalAlpha=.22;ctx.fillStyle='#fff0d7';ctx.fillText((phrase+'   ').repeat(12),x,y);}
+ ctx.restore();if(!reduced)raf=requestAnimationFrame(draw);
+}
+stage.addEventListener('pointerdown',e=>{if(!base)return;drag=true;dragged=false;startX=lastX=e.clientX;stage.setPointerCapture(e.pointerId);});
+stage.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-lastX;lastX=e.clientX;if(Math.abs(e.clientX-startX)>6)dragged=true;if(dragged){shift+=dx;if(zoom){const r=stage.getBoundingClientRect();canvas.style.transformOrigin=`${Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100))}% 50%`;}}});
+stage.addEventListener('pointerup',()=>{if(!drag)return;drag=false;if(!dragged){zoom=!zoom;stage.classList.toggle('zoomed',zoom);document.getElementById('hint').textContent=zoom?'Tap again to zoom out · drag to explore':'Tap to zoom · drag to explore';}});
+stage.addEventListener('pointercancel',()=>drag=false);
+init().catch(e=>{document.getElementById('loading').innerHTML='<div><strong>♡</strong>'+e.message+'</div>';document.getElementById('status').textContent='Please check the link and try again.';});
+</script></body></html>
