@@ -1,0 +1,10 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# Static HTML plus Netlify Functions: there is nothing to compile, so no build
+# command is set. Netlify installs the package.json dependencies with npm.
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
